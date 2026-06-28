@@ -1,0 +1,6 @@
+{
+  "name": "Alumni Network",
+  "description": "An alumni portal with a desktop admin dashboard and mobile-optimized alumni workspace, featuring real-time chat, events, announcements, and networking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
