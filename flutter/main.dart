@@ -238,8 +238,8 @@ class AppDatabase {
     AlumniUser(
       id: "u-1",
       name: "Cidric Sanchez",
-      email: "alumni@alumni.com",
-      password: "alumni123",
+      email: "cidricsanchez@gmail.com",
+      password: "password123",
       role: "alumni",
       batch: "2024",
       course: "Computer Science",
@@ -436,8 +436,8 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  final TextEditingController _emailController = TextEditingController(text: "alumni@alumni.com");
-  final TextEditingController _passwordController = TextEditingController(text: "alumni123");
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   
   // Registration Controllers
   final TextEditingController _regNameController = TextEditingController();
@@ -772,12 +772,6 @@ class _AuthScreenState extends State<AuthScreen> {
             "SECURE SYSTEM SIGN IN",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, letterSpacing: 0.5),
           ),
-        ),
-        const SizedBox(height: 14),
-        Text(
-          "Demo Credentials: alumni@alumni.com / alumni123, admin@admin.com / admin123",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 10, color: Colors.grey.shade500, fontStyle: FontStyle.italic),
         ),
       ],
     );

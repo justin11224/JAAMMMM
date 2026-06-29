@@ -233,52 +233,7 @@ export default function Auth({ users, onLogin, onRegister, isMobile }: AuthProps
             Create Alumni Account
           </button>
 
-          {/* Quick Demo Logins Section */}
-          <div className="pt-2">
-            <h4 className="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-2 text-center">Quick Demo Access (1-Click)</h4>
-            <div className="grid grid-cols-2 gap-2 text-[11px]">
-              <button
-                onClick={() => handleQuickLogin('admin', 'admin@alumni.com', 'admin123')}
-                className="flex items-center justify-between p-2 bg-indigo-50/50 hover:bg-indigo-50 rounded-lg text-indigo-900 border border-indigo-100 transition-colors cursor-pointer text-left"
-              >
-                <div className="truncate">
-                  <div className="font-semibold">Alex (Admin)</div>
-                  <div className="text-[9px] text-indigo-500">Web Dashboard</div>
-                </div>
-                <Shield className="w-3.5 h-3.5 text-indigo-600 shrink-0 ml-1" />
-              </button>
-              <button
-                onClick={() => handleQuickLogin('alumni', 'alumni@alumni.com', 'alumni123')}
-                className="flex items-center justify-between p-2 bg-amber-50/50 hover:bg-amber-50 rounded-lg text-amber-950 border border-amber-100 transition-colors cursor-pointer text-left"
-              >
-                <div className="truncate">
-                  <div className="font-semibold">Marcus (Alumni)</div>
-                  <div className="text-[9px] text-amber-600">Mobile Portal</div>
-                </div>
-                <UserIcon className="w-3.5 h-3.5 text-amber-600 shrink-0 ml-1" />
-              </button>
-              <button
-                onClick={() => handleQuickLogin('registrar', 'registrar@alumni.com', 'registrar123')}
-                className="flex items-center justify-between p-2 bg-emerald-50/50 hover:bg-emerald-50 rounded-lg text-emerald-950 border border-emerald-100 transition-colors cursor-pointer text-left"
-              >
-                <div className="truncate">
-                  <div className="font-semibold">Diana (Registrar)</div>
-                  <div className="text-[9px] text-emerald-600">Verification Console</div>
-                </div>
-                <Shield className="w-3.5 h-3.5 text-emerald-600 shrink-0 ml-1" />
-              </button>
-              <button
-                onClick={() => handleQuickLogin('staff', 'staff@alumni.com', 'staff123')}
-                className="flex items-center justify-between p-2 bg-blue-50/50 hover:bg-blue-50 rounded-lg text-blue-950 border border-blue-100 transition-colors cursor-pointer text-left"
-              >
-                <div className="truncate">
-                  <div className="font-semibold">Ethan (Staff)</div>
-                  <div className="text-[9px] text-blue-600">Jobs & Events</div>
-                </div>
-                <Shield className="w-3.5 h-3.5 text-blue-600 shrink-0 ml-1" />
-              </button>
-            </div>
-          </div>
+
         </div>
       ) : (
         <form onSubmit={handleRegister} className="space-y-3 overflow-y-auto max-h-[70vh] pr-1 scrollbar-thin">

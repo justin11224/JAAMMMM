@@ -128,16 +128,16 @@ export const INITIAL_USERS: User[] = [
   },
   {
     id: "user-marcus",
-    email: "alumni@alumni.com",
-    password: "alumni123",
-    name: "Marcus Vance",
+    email: "cidricsanchez@gmail.com",
+    password: "password123",
+    name: "Cidric Sanchez",
     role: "alumni",
-    batch: "2020",
+    batch: "2024",
     course: "Computer Science",
-    location: "San Francisco, CA",
-    phone: "+1 (555) 015-3299",
-    headline: "Software Engineer at Stripe | Tech Enthusiast",
-    about: "Hey fellow alumni! I'm a full stack developer focused on building secure payment architectures. Happy to chat about fintech and careers in Silicon Valley.",
+    location: "Minglanilla, Cebu",
+    phone: "+63 (912) 345-6789",
+    headline: "Software Engineer | Tech Enthusiast",
+    about: "Proud alumnus of St. Cecilia's College Cebu. Building cross-platform modern systems.",
     profilePic: AVATARS.marcus,
     coverPhoto: COVERS.tech,
     isVerified: true,
@@ -445,7 +445,30 @@ export interface AlumniDatabase {
 }
 
 export function initDatabase(): AlumniDatabase {
-  const users = getLocalStorageData('al_users', INITIAL_USERS);
+  let users = getLocalStorageData('al_users', INITIAL_USERS);
+  
+  // Ensure "cidricsanchez@gmail.com" exists even if stale localStorage exists
+  const hasCidric = users.some(u => u.email.toLowerCase() === 'cidricsanchez@gmail.com');
+  if (!hasCidric) {
+    const alumniUserIndex = users.findIndex(u => u.email.toLowerCase() === 'alumni@alumni.com');
+    if (alumniUserIndex !== -1) {
+      users[alumniUserIndex].email = 'cidricsanchez@gmail.com';
+      users[alumniUserIndex].password = 'password123';
+      users[alumniUserIndex].name = 'Cidric Sanchez';
+      users[alumniUserIndex].batch = '2024';
+      users[alumniUserIndex].course = 'Computer Science';
+      users[alumniUserIndex].location = 'Minglanilla, Cebu';
+      users[alumniUserIndex].phone = '+63 (912) 345-6789';
+      users[alumniUserIndex].headline = 'Software Engineer | Tech Enthusiast';
+      users[alumniUserIndex].about = "Proud alumnus of St. Cecilia's College Cebu. Building cross-platform modern systems.";
+    } else {
+      const initialCidric = INITIAL_USERS.find(u => u.email.toLowerCase() === 'cidricsanchez@gmail.com');
+      if (initialCidric) {
+        users.push(initialCidric);
+      }
+    }
+  }
+
   const events = getLocalStorageData('al_events', INITIAL_EVENTS);
   const announcements = getLocalStorageData('al_announcements', INITIAL_ANNOUNCEMENTS);
   const jobs = getLocalStorageData('al_jobs', INITIAL_JOBS);
